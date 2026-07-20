@@ -113,6 +113,77 @@
     .service h4{margin:8px 0 6px}
     .service p{margin:0;color:var(--muted);font-size:0.95rem}
 
+    /* Qualification */
+    .qualification {
+      display: grid;
+      gap: 18px;
+    }
+
+    .qual-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      padding: 18px;
+      border-radius: 12px;
+      transition: transform .3s ease, box-shadow .3s ease;
+    }
+
+    .qual-card:hover {
+      transform: translateY(-6px);
+      box-shadow: var(--shadow);
+    }
+
+    .qual-card h3 {
+      margin: 0 0 6px;
+    }
+
+    .qual-time {
+      display: inline-block;
+      font-size: 0.85rem;
+      color: var(--accent);
+      margin-bottom: 6px;
+    }
+    /* Experience */
+    .experience {
+      display: grid;
+      gap: 18px;
+    }
+
+    .exp-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      padding: 18px;
+      border-radius: 12px;
+      transition: transform .3s ease, box-shadow .3s ease;
+    }
+
+    .exp-card:hover {
+      transform: translateY(-6px);
+      box-shadow: var(--shadow);
+    }
+
+    .exp-card h3 {
+      margin: 0 0 6px;
+    }
+
+    .exp-time {
+      display: inline-block;
+      font-size: 0.85rem;
+      color: var(--accent);
+      margin-bottom: 6px;
+    }
+
+    .cert-btn {
+      display: inline-block;
+      margin-top: 12px;
+      padding: 8px 14px;
+      border-radius: 8px;
+      background: linear-gradient(90deg, var(--accent), var(--accent-2));
+      color: #02101a;
+      font-weight: 600;
+      text-decoration: none;
+    }
+
+
     /* Projects */
     .projects-slider{position:relative}
     .projects-grid{
@@ -240,7 +311,7 @@
       <div class="hero-grid">
         <div class="hero-left">
           <h2 class="reveal">Hi — I'm <span style="color:var(--accent)">Ammar Khan</span>, a Web Developer</h2>
-          <p class="reveal" style="transition-delay:.05s">Web Developer & Digital Marketing Analyst at Accenture, skilled in AEM and Figma to deliver efficient, accessible digital experiences. Focused on AI‑driven automation, UX/UI trends, and open‑source contributions.</p>
+          <p class="reveal" style="transition-delay:.05s">Web Developer & Digital Marketing Analyst at <b>Accenture</b>, skilled in AEM and Figma to deliver efficient, accessible digital experiences. Focused on AI‑driven automation, UX/UI trends, and open‑source contributions.</p>
           <div class="cta-row reveal" style="transition-delay:.1s">
             <button class="btn" onclick="document.getElementById('projects').scrollIntoView({behavior:'smooth'})">View Projects</button>
             <button class="btn ghost" onclick="document.getElementById('contact').scrollIntoView({behavior:'smooth'})">Hire Me</button>
@@ -311,6 +382,85 @@
             <h4>Automation & Extensions:</h4>
             <p>Created agents and extension tools to automate workflows, boosting efficiency and reducing manual effort.</p>
           </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Qualification -->
+    <section id="qualification" aria-labelledby="qualification-title">
+      <div class="container">
+        <div class="section-title">
+          <h2 id="qualification-title">Qualification</h2>
+        </div>
+
+        <div class="qualification reveal" style="transition-delay:.05s">
+          
+          <div class="qual-card">
+            <h3>Bachelor of Commerce (B.Com)</h3>
+            <span class="qual-time">2020 – 2023</span>
+            <p class="small">University of Mumbai</p>
+            <p>Bachelor of Commerce (B.Com) graduate with a background in business and finance, complemented by strong skills in web development and digital technologies.</p>
+          </div>
+
+          <div class="qual-card">
+            <h3>Higher Secondary (HSC)</h3>
+            <span class="qual-time">2018 – 2020</span>
+            <p class="small">Maharashtra State Board</p>
+            <p>Focused on the Commerce stream, developing a strong foundation in marketing and core business principles.</p>
+          </div>
+
+          <div class="qual-card">
+            <h3>Secondary School (SSC)</h3>
+            <span class="qual-time">2017 – 2018</span>
+            <p class="small">Maharashtra State Board</p>
+            <p>Completed foundational education with distinction.</p>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+
+    <!-- Experience -->
+    <section id="experience" aria-labelledby="experience-title">
+      <div class="container">
+        <div class="section-title">
+          <h2 id="experience-title">Experience</h2>
+        </div>
+
+        <div class="experience reveal" style="transition-delay:.05s">
+
+          <!-- Accenture Experience -->
+          <div class="exp-card">
+            <h3>Web Developer & Digital Marketing Analyst</h3>
+            <span class="exp-time">15<sup>th</sup> October, 2024 – Present</span>
+            <p class="small">[Accenture]</p>
+
+            <p>
+              <p>
+                  Working at Accenture as a Content Management Analyst, leveraging Adobe Experience Manager (AEM) to manage and optimize digital content. Built automation solutions and Claude-based agents to eliminate manual tasks, improving efficiency and streamlining workflows.
+              </p>
+            </p>
+          </div>
+
+          <!-- Internship Experience -->
+          <div class="exp-card">
+            <h3>Web Developer Intern</h3>
+            <span class="exp-time">March 1st, 2024 - August 31st, 2024</span>
+            <p class="small">[Saral Infosoft]</p>
+
+            <p>
+              Completed a Web Developer Internship where I built responsive websites,
+              improved UI/UX performance, and worked with HTML, CSS, JavaScript, php, and WordPress. Gained hands-on experience
+              on real-world projects.
+            </p>
+
+            <!-- Certificate Link -->
+            <a href="https://drive.google.com/file/d/18nw9jxUgw_6qpvKjnt83H9xXDO_2FlEU/view?usp=drivesdk" target="_blank" class="cert-btn">
+              View Certificate
+            </a>
+          </div>
+
         </div>
       </div>
     </section>
