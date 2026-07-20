@@ -11,17 +11,43 @@
       --bg-1:#071226; --bg-2:#0b2545;
       --accent:#00e0ff; --accent-2:#7b61ff;
       --muted:rgba(234,246,255,0.78);
-      --card:rgba(255,255,255,0.03);
+      --text:#eaf6ff;
+      --text-muted:rgba(234,246,255,0.9);
+      --card:rgba(255,255,255,0.05);
       --glass:rgba(255,255,255,0.04);
-      --radius:14px; --max-width:1200px;
+      --border:rgba(255,255,255,0.08);
+      --header-bg:linear-gradient(180deg, rgba(10,14,22,0.6), rgba(10,14,22,0.2));
+      --tag-bg:rgba(255,255,255,0.03);
+      --ghost-border:rgba(255,255,255,0.14);
+      --ghost-text:rgba(234,246,255,0.88);
+      --input-bg:rgba(255,255,255,0.03);
+      --shadow:0 10px 30px rgba(2,8,23,0.6);
+      --max-width:1200px;
+    }
+    body.light{
+      --bg-1:#f7f9fc; --bg-2:#e6eef6;
+      --accent:#4f46e5; --accent-2:#06b6d4;
+      --muted:rgba(15,23,42,0.7);
+      --text:#102a43;
+      --text-muted:rgba(15,23,42,0.72);
+      --card:rgba(255,255,255,0.92);
+      --glass:rgba(255,255,255,0.84);
+      --border:rgba(15,23,42,0.12);
+      --header-bg:linear-gradient(180deg, rgba(255,255,255,0.94), rgba(255,255,255,0.78));
+      --tag-bg:rgba(15,23,42,0.06);
+      --ghost-border:rgba(15,23,42,0.16);
+      --ghost-text:rgba(15,23,42,0.84);
+      --input-bg:rgba(15,23,42,0.03);
+      --shadow:0 14px 38px rgba(15,23,42,0.12);
     }
     *{box-sizing:border-box}
     html,body{height:100%}
     body{
       margin:0;font-family:'Poppins',system-ui,-apple-system,Segoe UI,Roboto,"Helvetica Neue",Arial;
-      background:linear-gradient(135deg,var(--bg-1),var(--bg-2));
-      color:#eaf6ff;-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale;
+      background:linear-gradient(135deg,var(--bg-1),var(--bg-2)) no-repeat fixed;
+      color:var(--text);-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale;
       line-height:1.5;
+      transition:background 0.3s ease,color 0.3s ease;
     }
     .container{max-width:var(--max-width);margin:0 auto;padding:0 20px}
 
@@ -29,13 +55,14 @@
     header{
       position:fixed;left:0;right:0;top:0;z-index:999;
       backdrop-filter: blur(6px);
-      background:linear-gradient(180deg, rgba(10,14,22,0.6), rgba(10,14,22,0.2));
-      border-bottom:1px solid rgba(255,255,255,0.03);
+      background:var(--header-bg);
+      border-bottom:1px solid var(--border);
     }
     .nav-inner{display:flex;align-items:center;justify-content:space-between;padding:12px 20px;max-width:var(--max-width);margin:0 auto}
     .brand{display:flex;align-items:center;gap:12px}
     .avatar{width:48px;height:48px;border-radius:50%;overflow:hidden;border:2px solid var(--accent);flex-shrink:0}
     .avatar img{width:100%;height:100%;object-fit:cover;display:block}
+    img{max-width:100%;display:block}
     .brand h1{font-size:1.05rem;margin:0;font-weight:700}
     nav a{color:var(--muted);text-decoration:none;margin-left:18px;font-weight:600;font-size:0.95rem}
     nav a:hover{color:var(--accent)}
@@ -47,29 +74,29 @@
         radial-gradient(600px 300px at 10% 20%, rgba(123,97,255,0.12), transparent 10%),
         radial-gradient(500px 250px at 90% 80%, rgba(0,224,255,0.08), transparent 10%);
     }
-    .hero-grid{display:grid;grid-template-columns:1fr 420px;gap:40px;align-items:center;width:100%;max-width:var(--max-width);margin:0 auto;padding:0 20px}
-    .hero-left h2{font-size:2.6rem;margin:0 0 12px;line-height:1.02}
-    .hero-left p{color:rgba(234,246,255,0.9);margin:0 0 20px;font-size:1.05rem}
+    .hero-grid{display:grid;grid-template-columns:minmax(0,1fr) 420px;gap:40px;align-items:center;width:100%;max-width:var(--max-width);margin:0 auto;padding:0 20px}
+    .hero-left h2{font-size:clamp(2.2rem,4vw,3.8rem);margin:0 0 12px;line-height:1.02}
+    .hero-left p{color:var(--text-muted);margin:0 0 20px;font-size:1.05rem;max-width:62ch}
     .cta-row{display:flex;gap:12px;align-items:center}
     .btn{
       background:linear-gradient(90deg,var(--accent),var(--accent-2));
       color:#02101a;border:none;padding:12px 18px;border-radius:10px;font-weight:700;cursor:pointer;
       box-shadow:0 6px 20px rgba(123,97,255,0.12), 0 4px 12px rgba(0,224,255,0.06);
     }
-    .btn.ghost{background:transparent;border:1px solid rgba(255,255,255,0.06);color:var(--muted);font-weight:600}
+    .btn.ghost{background:transparent;border:1px solid var(--ghost-border);color:var(--ghost-text);font-weight:600}
 
     /* Hero card */
     .hero-card{
-      background:linear-gradient(180deg, rgba(255,255,255,0.03), rgba(255,255,255,0.02));
-      border-radius:16px;padding:22px;border:1px solid rgba(255,255,255,0.04);
-      box-shadow: 0 10px 30px rgba(2,8,23,0.6);
+      background:var(--card);
+      border-radius:16px;padding:22px;border:1px solid var(--border);
+      box-shadow: var(--shadow);
     }
     .hero-card .profile{display:flex;gap:16px;align-items:center}
-    .hero-card .profile img{width:96px;height:96px;border-radius:50%;object-fit:cover;border:3px solid rgba(0,224,255,0.12)}
+    .hero-card .profile img{width:96px;height:96px;aspect-ratio:1/1;border-radius:50%;object-fit:cover;object-position:center;border:3px solid rgba(0,224,255,0.12)}
     .hero-card h3{margin:0;font-size:1.25rem}
     .hero-card p{margin:6px 0 12px;color:var(--muted);font-size:0.95rem}
     .badges{display:flex;gap:8px;flex-wrap:wrap}
-    .badge{background:rgba(255,255,255,0.03);padding:6px 10px;border-radius:999px;font-weight:600;color:var(--muted);font-size:0.85rem}
+    .badge{background:var(--tag-bg);padding:6px 10px;border-radius:999px;font-weight:600;color:var(--muted);font-size:0.85rem}
 
     /* Sections */
     section{padding:70px 0}
@@ -79,7 +106,7 @@
     /* Services */
     .services{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:18px}
     .service{
-      background:var(--card);padding:18px;border-radius:12px;border:1px solid rgba(255,255,255,0.03);
+      background:var(--card);padding:18px;border-radius:12px;border:1px solid var(--border);
       transition:transform .35s ease, box-shadow .35s ease;
     }
     .service:hover{transform:translateY(-8px);box-shadow:0 12px 30px rgba(2,8,23,0.6)}
@@ -87,31 +114,50 @@
     .service p{margin:0;color:var(--muted);font-size:0.95rem}
 
     /* Projects */
-    .projects-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:18px}
+    .projects-slider{position:relative}
+    .projects-grid{
+      display:flex;
+      gap:18px;
+      overflow-x:auto;
+      overflow-y:hidden;
+      scroll-snap-type:x proximity;
+      padding:6px 2px 10px;
+      scrollbar-width:thin;
+      scrollbar-color:var(--accent) transparent;
+      scroll-behavior:smooth;
+    }
+    .projects-grid::-webkit-scrollbar{height:8px}
+    .projects-grid::-webkit-scrollbar-thumb{background:linear-gradient(90deg,var(--accent),var(--accent-2));border-radius:999px}
     .project{
-      position:relative;border-radius:12px;overflow:hidden;background:#071226;border:1px solid rgba(255,255,255,0.03);
-      cursor:pointer;transition:transform .35s ease, box-shadow .35s ease;
+      position:relative;border-radius:12px;overflow:hidden;background:var(--card);border:1px solid var(--border);
+      cursor:pointer;transition:transform .35s ease, box-shadow .35s ease;display:flex;flex-direction:column;height:100%;
+      scroll-snap-align:start;
+      flex:0 0 min(340px, 82vw);
     }
     .project:hover{transform:translateY(-8px);box-shadow:0 18px 40px rgba(2,8,23,0.6)}
-    .project img{width:100%;height:180px;object-fit:cover;display:block}
-    .project .meta{padding:14px}
+    .project img{width:100%;aspect-ratio:16/9;object-fit:contain;object-position:center;display:block;padding:8px;background:linear-gradient(180deg, rgba(255,255,255,0.04), rgba(255,255,255,0.02));}
+    .project .meta{padding:14px;display:flex;flex-direction:column;flex:1}
     .project h3{margin:0 0 6px}
     .project p{margin:0;color:var(--muted);font-size:0.95rem}
     .project .tags{margin-top:10px;display:flex;gap:8px;flex-wrap:wrap}
-    .tag{background:rgba(255,255,255,0.03);padding:6px 8px;border-radius:8px;font-size:0.8rem;color:var(--muted)}
+    .tag{background:var(--tag-bg);padding:6px 8px;border-radius:8px;font-size:0.8rem;color:var(--muted)}
 
     /* Filter */
     .filters{display:flex;gap:8px;justify-content:center;margin-bottom:18px;flex-wrap:wrap}
-    .filters button{background:transparent;border:1px solid rgba(255,255,255,0.04);padding:8px 12px;border-radius:999px;color:var(--muted);cursor:pointer}
+    .filters button{background:transparent;border:1px solid var(--border);padding:8px 12px;border-radius:999px;color:var(--muted);cursor:pointer}
     .filters button.active{background:linear-gradient(90deg,var(--accent),var(--accent-2));color:#02101a;border:none}
+
+    .slider-controls{display:flex;justify-content:flex-end;gap:10px;margin-bottom:14px}
+    .slider-btn{width:40px;height:40px;border-radius:50%;border:1px solid var(--border);background:var(--card);color:var(--text);cursor:pointer}
 
     /* Modal */
     .modal{position:fixed;inset:0;display:flex;align-items:center;justify-content:center;background:rgba(2,6,12,0.6);
-      opacity:0;pointer-events:none;transition:opacity .25s ease}
+      opacity:0;pointer-events:none;transition:opacity .25s ease;z-index:9999}
     .modal.open{opacity:1;pointer-events:auto}
-    .modal-card{width:min(900px,95%);background:linear-gradient(180deg,#071226,#08182a);border-radius:14px;padding:20px;border:1px solid rgba(255,255,255,0.04)}
-    .modal-header{display:flex;justify-content:space-between;align-items:center}
-    .close-btn{background:transparent;border:none;color:var(--muted);font-size:1.1rem;cursor:pointer}
+    .modal-card{width:min(900px,95%);background:var(--card);border-radius:14px;padding:20px;border:1px solid var(--border);position:relative;z-index:10000}
+    .modal-card img{width:100%;max-height:420px;object-fit:contain;object-position:center;border-radius:8px;background:rgba(2,6,12,0.16)}
+    .modal-header{display:flex;justify-content:space-between;align-items:center;position:relative;z-index:2}
+    .close-btn{background:transparent;border:none;color:var(--muted);font-size:1.1rem;cursor:pointer;position:relative;z-index:3}
 
     /* Stats & counters */
     .stats{display:flex;gap:18px;justify-content:space-around;flex-wrap:wrap;margin-top:18px}
@@ -128,11 +174,23 @@
     /* Contact */
     .contact-grid{display:grid;grid-template-columns:1fr 380px;gap:28px;align-items:start}
     .contact-card{background:var(--card);padding:18px;border-radius:12px;border:1px solid rgba(255,255,255,0.03)}
-    input,textarea{width:100%;padding:12px;border-radius:8px;border:none;background:rgba(255,255,255,0.02);color:inherit}
+    input,textarea{width:100%;padding:12px;border-radius:8px;border:1px solid var(--border);background:var(--input-bg);color:inherit}
     textarea{resize:vertical;min-height:120px}
     .small{font-size:0.9rem;color:var(--muted)}
 
     footer{padding:28px 0;text-align:center;color:var(--muted);border-top:1px solid rgba(255,255,255,0.02);margin-top:40px}
+
+    @media (min-width:1024px){
+      .hero-grid{grid-template-columns:minmax(0,1.15fr) minmax(340px,420px);gap:52px}
+      .services{grid-template-columns:repeat(3,minmax(0,1fr))}
+      .contact-grid{grid-template-columns:minmax(0,1fr) 420px}
+      .section-title h2{font-size:1.8rem}
+    }
+
+    @media (min-width:1360px){
+      .hero-grid{grid-template-columns:minmax(0,1fr) minmax(360px,440px)}
+      .project .meta{padding:16px}
+    }
 
     @media (max-width:980px){
       .hero-grid{grid-template-columns:1fr;gap:24px}
@@ -270,43 +328,58 @@
           <button data-filter="design" onclick="setFilter(event)">Design</button>
         </div> -->
 
+        <div class="slider-controls reveal" style="transition-delay:.05s">
+          <button class="slider-btn" id="projectsPrev" aria-label="Previous projects">←</button>
+          <button class="slider-btn" id="projectsNext" aria-label="Next projects">→</button>
+        </div>
+
         <div class="projects-grid" id="projectsGrid">
           <!-- Project 1 -->
           <article class="project reveal" data-category="web" tabindex="0" role="button" aria-pressed="false" onclick="openProject(1)">
             <img src="image/saralinfosoft.png" alt="Saral Infosoft landing Page">
             <div class="meta">
               <h3>Saral Infosoft</h3>
-              <p>High-converting landing page with animations and A/B tested hero.</p>
+              <p>Responsive landing page built with HTML, CSS, and Wordpress showcasing modern UI design.</p>
               <div class="tags"><span class="tag">HTML</span><span class="tag">CSS</span><span class="tag">Wordpress</span></div>
             </div>
           </article>
 
           <!-- Project 2 -->
-          <article class="project reveal" data-category="app" tabindex="0" role="button" aria-pressed="false" onclick="openProject(2)">
-            <img src="image/soryouth.png" alt="Soryouth Landing Page">
+          <article class="project reveal" data-category="web" tabindex="0" role="button" aria-pressed="false" onclick="openProject(2)">
+            <img src="image/trifocus.png" alt="Trifocus Classes landing Page">
             <div class="meta">
-              <h3>Soryouth</h3>
-              <p>Progressive web app with offline support and live API integration.</p>
-              <div class="tags"><span class="tag">Html</span><span class="tag">CSS</span><span class="tag">Javascript</span><span class="tag">PHP</span></div>
+              <h3>TriFocus Class</h3>
+              <p>Developed a responsive classes website with WordPress, integrating CMS features for scalability.</p>
+              <div class="tags"><span class="tag">HTML</span><span class="tag">CSS</span><span class="tag">Wordpress</span></div>
             </div>
           </article>
 
           <!-- Project 3 -->
-          <article class="project reveal" data-category="design" tabindex="0" role="button" aria-pressed="false" onclick="openProject(3)">
-            <img src="image/rangerover.png" alt="Range Rover Landing Page">
+          <article class="project reveal" data-category="app" tabindex="0" role="button" aria-pressed="false" onclick="openProject(3)">
+            <img src="image/soryouth.png" alt="Soryouth Landing Page">
             <div class="meta">
-              <h3>Product UI Kit</h3>
-              <p>Design system and component library for a SaaS product.</p>
-              <div class="tags"><span class="tag">AEM</span></div>
+              <h3>Soryouth</h3>
+              <p>Website UI development with integrated PHP form functionality for efficient user input.</p>
+              <div class="tags"><span class="tag">Html</span><span class="tag">CSS</span><span class="tag">Javascript</span><span class="tag">PHP</span></div>
             </div>
           </article>
 
           <!-- Project 4 -->
           <article class="project reveal" data-category="design" tabindex="0" role="button" aria-pressed="false" onclick="openProject(4)">
+            <img src="image/rangerover.png" alt="Range Rover Landing Page">
+            <div class="meta">
+              <h3>Product UI Kit</h3>
+              <p>Executed Land Rover to Range Rover domain migration with AEM, ensuring brand integrity and functionality.</p>
+              <div class="tags"><span class="tag">AEM</span></div>
+            </div>
+          </article>
+
+          <!-- Project 5 -->
+          <article class="project reveal" data-category="design" tabindex="0" role="button" aria-pressed="false" onclick="openProject(5)">
             <img src="image/t-mobile.png" alt="T-mobile Landing Page">
             <div class="meta">
               <h3>T-Mobile</h3>
-              <p>Design system and component library for a SaaS product.</p>
+              <p>Designed and optimized website UI with Adobe Experience Manager for improved performance and usability.</p>
               <div class="tags"><span class="tag">AEM</span><span class="tag">Figma</span></div>
             </div>
           </article>
@@ -332,11 +405,11 @@
           </div>
           <div class="skill">
             <div class="label"><span>Agentic AI</span><span>85%</span></div>
-            <div class="progress"><i style="width:82%"></i></div>
+            <div class="progress"><i style="width:85%"></i></div>
           </div>
           <div class="skill">
             <div class="label"><span>CMS tools</span><span>82%</span></div>
-            <div class="progress"><i style="width:78%"></i></div>
+            <div class="progress"><i style="width:82%"></i></div>
           </div>
           <div class="skill">
             <div class="label"><span>UI / UX</span><span>78%</span></div>
@@ -389,7 +462,7 @@
         <button class="close-btn" onclick="closeModal()" aria-label="Close">✕</button>
       </div>
       <div id="modalBody" style="margin-top:12px">
-        <img id="modalImg" src="" alt="" style="width:100%;height:320px;object-fit:cover;border-radius:8px" />
+        <img id="modalImg" src="" alt="" style="width:100%;max-height:420px;object-fit:contain;border-radius:8px;background:rgba(2,6,12,0.16)" />
         <p id="modalDesc" style="margin-top:12px;color:var(--muted)"></p>
         <div style="margin-top:12px;display:flex;gap:8px;flex-wrap:wrap" id="modalTags"></div>
         <div style="margin-top:14px;display:flex;gap:10px">
@@ -412,22 +485,18 @@
     /* Theme toggle */
     const themeToggle = document.getElementById('themeToggle');
     function setTheme(dark){
-      if(dark){
-        document.body.style.background = 'linear-gradient(135deg,#020617,#071226,#0b2545)';
-        themeToggle.textContent = 'Light';
-        themeToggle.setAttribute('aria-pressed','true');
-        localStorage.setItem('theme','dark');
-      } else {
-        document.body.style.background = 'linear-gradient(135deg,#0f1724,#203a43,#2c5364)';
-        themeToggle.textContent = 'Dark';
-        themeToggle.setAttribute('aria-pressed','false');
-        localStorage.setItem('theme','light');
-      }
+      document.body.classList.toggle('light', !dark);
+      themeToggle.textContent = dark ? 'Light' : 'Dark';
+      themeToggle.setAttribute('aria-pressed', String(dark));
+      localStorage.setItem('theme', dark ? 'dark' : 'light');
     }
-    themeToggle.addEventListener('click', ()=> setTheme(localStorage.getItem('theme')!=='dark'));
+    themeToggle.addEventListener('click', () => {
+      const isDark = localStorage.getItem('theme') !== 'light';
+      setTheme(!isDark);
+    });
     const prefersDark = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
-    if(localStorage.getItem('theme')==='dark' || (!localStorage.getItem('theme') && prefersDark)) setTheme(true);
-    else setTheme(false);
+    const savedTheme = localStorage.getItem('theme');
+    setTheme(savedTheme === 'dark' || (!savedTheme && prefersDark));
 
     /* Scroll reveal */
     const revealObserver = new IntersectionObserver((entries)=>{
@@ -483,17 +552,37 @@
       });
     }
 
+    const projectsGrid = document.getElementById('projectsGrid');
+    const projectsPrev = document.getElementById('projectsPrev');
+    const projectsNext = document.getElementById('projectsNext');
+    if (projectsPrev && projectsNext && projectsGrid) {
+      projectsPrev.addEventListener('click', () => {
+        projectsGrid.scrollBy({ left: -320, behavior: 'smooth' });
+      });
+      projectsNext.addEventListener('click', () => {
+        projectsGrid.scrollBy({ left: 320, behavior: 'smooth' });
+      });
+    }
+
     /* Modal project details */
     const projects = {
       1: {
         title: 'Saral Infosoft',
         img: 'image/saralinfosoft.png',
-        desc: 'Responsive landing page built with HTML, CSS, and JavaScript showcasing modern UI design.',
+        desc: 'Responsive landing page built with HTML, CSS, and Wordpress showcasing modern UI design.',
         tags: ['HTML','CSS','Wordpress'],
         live: 'https://saralinfosoft.com/',
         code: '#'
       },
       2: {
+        title: 'TriFocus Class',
+        img: 'image/trifocus.png',
+        desc: 'Developed a responsive classes website with WordPress, integrating CMS features for scalability.',
+        tags: ['HTML', 'CSS', 'Wordpress'],
+        live: 'https://trifocusclasses.com/',
+        code: '#'
+      },
+      3: {
         title: 'Soryouth',
         img: 'image/soryouth.png',
         desc: 'Website UI development with integrated PHP form functionality for efficient user input.',
@@ -501,18 +590,18 @@
         live: 'https://soryouth.com/',
         code: '#'
       },
-      3: {
+      4: {
         title: 'Range Rover',
         img: 'image/rangerover.png',
-        desc: 'Domain migration project: Executed Land Rover to Range Rover domain migration with AEM, maintaining brand integrity and site functionality.',
+        desc: 'Executed Land Rover to Range Rover domain migration with AEM, ensuring brand integrity and functionality.',
         tags: ['AEM'],
         live: 'https://www.rangerover.com/',
         code: '#'
       },
-      4: {
+      5: {
         title: 'T-mobile',
         img: 'image/t-mobile.png',
-        desc: 'Built and maintained a scalable web platform leveraging AEM for efficient content workflows.',
+        desc: 'Designed and optimized website UI with Adobe Experience Manager for improved performance and usability.',
         tags: ['AEM', 'Figma'],
         live: 'https://www.t-mobile.com/',
         code: '#'
@@ -573,7 +662,7 @@
     /* Resume button (placeholder) */
     document.getElementById('downloadResume').addEventListener('click', ()=>{
       // Replace '#' with your resume PDF URL
-      window.open('#', '_blank');
+      window.open('https://drive.google.com/file/d/1xLZ32UPGweQVxnX3ThEcgTlnzuWvWFI5/view?usp=drivesdk', '_blank');
     });
 
     /* Initial reveal for elements already in view */
